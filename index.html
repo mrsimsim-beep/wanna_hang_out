@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Important Question</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffe4f2, #e6f0ff);
+        font-family: "Comic Sans MS", "Poppins", Arial, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .container {
+        background: white;
+        padding: 40px 50px;
+        border-radius: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        text-align: center;
+        z-index: 2;
+        max-width: 90%;
+        animation: float 6s ease-in-out infinite;
+        transition: all 0.5s ease;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+        margin-bottom: 35px;
+        font-size: 32px;
+        color: #444;
+        transition: all 0.3s ease;
+    }
+
+    .button-wrapper {
+        display: flex;
+        gap: 90px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 14px 30px;
+        cursor: pointer;
+        border: none;
+        border-radius: 999px;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        min-width: 120px;
+    }
+
+    #yesBtn {
+        background: #ff8ccf;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #yesBtn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    #yesBtn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1) rotate(-2deg);
+        box-shadow: 0 8px 20px rgba(255,140,207,0.6);
+    }
+
+    #noBtn {
+        background: #d6e4ff;
+        color: #333;
+        position: relative;
+        z-index: 3;
+        transition: all 0.3s ease;
+    }
+
+    #noBtn:hover {
+        transform: scale(1.05);
+        background: #c2d4ff;
+    }
+
+    /* Sneaky image */
+    #sneakyImg {
+        position: fixed;
+        right: -450px;
+        bottom: 10px;
+        width: 400px;
+        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        pointer-events: none;
+        z-index: 1;
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    }
+
+    #sneakyImg.show {
+        right: 20px;
+        animation: peek 2s ease-in-out infinite;
+    }
+
+    @keyframes peek {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-5deg); }
+        75% { transform: rotate(5deg); }
+    }
+
+    /* Princess Animation Container */
+    #princessContainer {
+        position: fixed;
+        bottom: -650px;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        z-index: 100;
+        transition: bottom 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    #princessContainer.show {
+        bottom: 50px;
+    }
+
+    #princessImg {
+        width: 300px;
+        height: auto;
+        filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
+        animation: princessBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes princessBounce {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    .princess-text {
+        font-size: 32px;
+        color: #ff69b4;
+        font-weight: bold;
+        margin-top: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease 0.3s;
+        background: white;
+        padding: 15px 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    #princessContainer.show .princess-text {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Floating hearts animation */
+    .heart {
+        position: fixed;
+        font-size: 24px;
+        pointer-events: none;
+        z-index: 99;
+        animation: floatUp 3s ease-in forwards;
+    }
+
+    @keyframes floatUp {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(0) rotate(0deg);
+        }
+        50% {
+            opacity: 1;
+            transform: translateY(-100px) scale(1.2) rotate(180deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-300px) scale(0.5) rotate(360deg);
+        }
+    }
+
+    /* Kiss effect */
+    .kiss {
+        position: fixed;
+        font-size: 40px;
+        pointer-events: none;
+        z-index: 101;
+        animation: kissFly 2s ease-out forwards;
+    }
+
+    @keyframes kissFly {
+        0% {
+            opacity: 1;
+            transform: scale(0) rotate(-20deg);
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.5) rotate(0deg) translateY(-50px);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(2) rotate(20deg) translateY(-150px);
+        }
+    }
+
+    /* Chaos insults */
+    .insult {
+        position: fixed;
+        font-weight: bold;
+        pointer-events: none;
+        z-index: 999;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        animation: insultPop 0.5s ease-out forwards;
+    }
+
+    @keyframes insultPop {
+        0% { transform: scale(0) rotate(0deg); opacity: 0; }
+        50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+        100% { transform: scale(1) rotate(360deg); opacity: 1; }
+    }
+
+    /* Success message - ONLY for first yes */
+    .success-message {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        text-align: center;
+        z-index: 50;
+        background: white;
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .success-message.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .success-message h1 {
+        color: #ff69b4;
+        font-size: 48px;
+        margin: 0;
+        animation: rainbow 2s linear infinite;
+    }
+
+    @keyframes rainbow {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(360deg); }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        pointer-events: none;
+        z-index: 98;
+        animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+        0% { opacity: 1; transform: translateY(-100px) rotate(0deg); }
+        100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+    }
+
+    /* Shake animation for No button when hovered */
+    .shake {
+        animation: shake 0.5s ease-in-out infinite;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px) rotate(-5deg); }
+        75% { transform: translateX(5px) rotate(5deg); }
+    }
+
+    /* Sparkle effect for princess */
+    .sparkle {
+        position: fixed;
+        font-size: 20px;
+        pointer-events: none;
+        z-index: 102;
+        animation: sparkleAnim 1.5s ease-out forwards;
+    }
+
+    @keyframes sparkleAnim {
+        0% { opacity: 0; transform: scale(0) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        100% { opacity: 0; transform: scale(0) rotate(360deg); }
+    }
+</style>
+</head>
+
+<body>
+<div class="container" id="mainContainer">
+    <h1 id="question">Wanna hang out this weekend?</h1>
+    <div class="button-wrapper">
+        <button id="yesBtn">Yes 😄</button>
+        <button id="noBtn">No 🙄</button>
+    </div>
+</div>
+
+<!-- Sneaky spy image -->
+<img id="sneakyImg" src="https://i.imgflip.com/43571i.png" alt="👀" />
+
+<!-- Princess Animation Container -->
+<div id="princessContainer">
+    <img id="princessImg" src="https://kimi-web-img.moonshot.cn/img/images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/149646bdcb0b55efa359be40de49567df31577fe.png" alt="Princess" />
+    <div class="princess-text">I knew it! 😘💕</div>
+</div>
+
+<!-- Success Message - Only shows for first yes -->
+<div class="success-message" id="successMsg">
+    <h1>LET'S GOOOO! 🎉<br><span style="font-size: 24px; color: #666;">See you this weekend! 😎</span></h1>
+</div>
+
+<script>
+    let flipped = false;
+    let chaosActive = false;
+    
+    const question = document.getElementById("question");
+    const sneakyImg = document.getElementById("sneakyImg");
+    const princessContainer = document.getElementById("princessContainer");
+    const successMsg = document.getElementById("successMsg");
+    const mainContainer = document.getElementById("mainContainer");
+
+    // Dynamic button references (re-query after DOM changes)
+    function getButtons() {
+        return {
+            yes: document.getElementById("yesBtn"),
+            no: document.getElementById("noBtn")
+        };
+    }
+
+    // Proximity detection for sneaky image
+    document.addEventListener("mousemove", (e) => {
+        const { no } = getButtons();
+        if (!no || chaosActive) return;
+        
+        const rect = no.getBoundingClientRect();
+        const btnCenterX = rect.left + rect.width / 2;
+        const btnCenterY = rect.top + rect.height / 2;
+        const distance = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
+
+        if (distance < 150) {
+            sneakyImg.classList.add("show");
+            no.classList.add("shake");
+        } else {
+            sneakyImg.classList.remove("show");
+            no.classList.remove("shake");
+        }
+    });
+
+    // Event delegation for button clicks
+    document.addEventListener("click", (e) => {
+        const target = e.target.closest("button");
+        if (!target) return;
+
+        if (target.id === "yesBtn") {
+            handleYes();
+        } else if (target.id === "noBtn") {
+            handleNo();
+        }
+    });
+
+    function handleYes() {
+        if (flipped) {
+            // Post-flip Yes (which is the right button) - Show Princess ONLY!
+            showPrincessCelebration();
+        } else {
+            // Pre-flip Yes - Show success message (normal hangout)
+            showSimpleCelebration();
+        }
+    }
+
+    function handleNo() {
+        if (!flipped) {
+            flipped = true;
+            triggerChaos();
+        } else {
+            // Post-flip No (which is the left button) - They said no to being gay!
+            showRejection();
+        }
+    }
+
+    function triggerChaos() {
+        // Change question with typing effect
+        question.style.opacity = 0;
+        setTimeout(() => {
+            question.textContent = "Are you gay?";
+            question.style.opacity = 1;
+            question.style.color = "#ff6b6b";
+        }, 300);
+
+        // Swap button content with animation
+        const { yes, no } = getButtons();
+        
+        yes.style.transform = "scale(0) rotate(180deg)";
+        no.style.transform = "scale(0) rotate(-180deg)";
+        
+        setTimeout(() => {
+            yes.textContent = "No 🙄";
+            yes.style.background = "#d6e4ff";
+            yes.style.color = "#333";
+            
+            no.textContent = "Yes 🍆";
+            no.style.background = "#ff8ccf";
+            no.style.color = "white";
+            
+            yes.style.transform = "scale(1) rotate(0deg)";
+            no.style.transform = "scale(1) rotate(0deg)";
+            
+            // Swap IDs
+            yes.id = "noBtn";
+            no.id = "yesBtn";
+            
+            // Spawn chaos
+            spawnInsults();
+            spawnConfetti();
+        }, 300);
+    }
+
+    function spawnInsults() {
+        const insults = ["YOU ARE GAY", "GAY ALERT", "GAY DETECTED", "GAY CONFIRMED", "WHY ARE YOU GAY?"];
+        
+        for (let i = 0; i < 80; i++) {
+            setTimeout(() => {
+                const text = document.createElement("div");
+                text.className = "insult";
+                text.textContent = insults[Math.floor(Math.random() * insults.length)];
+                
+                const size = Math.random() * 50 + 20;
+                const x = Math.random() * (window.innerWidth - 200);
+                const y = Math.random() * (window.innerHeight - 100);
+                const rotation = Math.random() * 360;
+                const hue = Math.random() * 360;
+                
+                text.style.left = `${x}px`;
+                text.style.top = `${y}px`;
+                text.style.fontSize = `${size}px`;
+                text.style.color = `hsl(${hue}, 90%, 55%)`;
+                text.style.transform = `rotate(${rotation}deg)`;
+                
+                document.body.appendChild(text);
+                
+                // Remove after animation
+                setTimeout(() => text.remove(), 3000);
+            }, i * 60);
+        }
+    }
+
+    function spawnConfetti() {
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b', '#eb4d4b', '#6c5ce7', '#fd79a8'];
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement("div");
+                confetti.className = "confetti";
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }, i * 30);
+        }
+    }
+
+    function showPrincessCelebration() {
+        chaosActive = true;
+        
+        // Hide main container with spin
+        mainContainer.style.transform = "scale(0) rotate(720deg)";
+        mainContainer.style.opacity = "0";
+        
+        // Hide sneaky image if showing
+        sneakyImg.classList.remove("show");
+        
+        // Show princess with delay
+        setTimeout(() => {
+            princessContainer.classList.add("show");
+            
+            // Continuous effects
+            const heartInterval = setInterval(() => {
+                if (!chaosActive) {
+                    clearInterval(heartInterval);
+                    return;
+                }
+                spawnHearts();
+                spawnSparkles();
+            }, 500);
+            
+            // Blow kisses periodically
+            const kissInterval = setInterval(() => {
+                if (!chaosActive) {
+                    clearInterval(kissInterval);
+                    return;
+                }
+                spawnKisses();
+            }, 800);
+            
+            // Initial burst
+            spawnHearts();
+            spawnKisses();
+            spawnSparkles();
+            
+        }, 500);
+    }
+
+    function showSimpleCelebration() {
+        chaosActive = true;
+        mainContainer.style.display = "none";
+        successMsg.classList.add("show");
+        spawnConfetti();
+        spawnHearts();
+    }
+
+    function showRejection() {
+        question.textContent = "Don't lie I know you gay as hell";
+        question.style.color = "#ff4757";
+        
+        // Shake the container
+        mainContainer.style.animation = "shake 0.5s ease-in-out";
+        setTimeout(() => {
+            mainContainer.style.animation = "float 6s ease-in-out infinite";
+        }, 500);
+    }
+
+    function spawnHearts() {
+        const heartEmojis = ['💖', '💕', '💗', '💓', '💝', '❤️', '💘', '💞'];
+        
+        for (let i = 0; i < 5; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = (Math.random() * window.innerWidth) + 'px';
+            heart.style.bottom = (100 + Math.random() * 200) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 3000);
+        }
+    }
+
+    function spawnKisses() {
+        for (let i = 0; i < 3; i++) {
+            setTimeout(() => {
+                const kiss = document.createElement("div");
+                kiss.className = "kiss";
+                kiss.textContent = "😘";
+                kiss.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 100) + 'px';
+                kiss.style.bottom = (250 + Math.random() * 50) + 'px';
+                document.body.appendChild(kiss);
+                
+                setTimeout(() => kiss.remove(), 2000);
+            }, i * 200);
+        }
+    }
+
+    function spawnSparkles() {
+        const sparkles = ['✨', '⭐', '🌟', '💫'];
+        
+        for (let i = 0; i < 4; i++) {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            sparkle.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 300) + 'px';
+            sparkle.style.bottom = (100 + Math.random() * 300) + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+    }
+
+    // Prevent context menu for extra chaos
+    document.addEventListener('contextmenu', e => {
+        if (flipped) e.preventDefault();
+    });
+</script>
+</body>
+</html>
